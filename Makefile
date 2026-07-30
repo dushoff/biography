@@ -8,7 +8,17 @@ Ignore = target.mk
 vim_session:
 	bash -ic "vmt"
 
-## -include makestuff/perl.def
+-include makestuff/perl.def
+
+######################################################################
+
+Sources += $(tsv_pgr_files)
+
+## Try out the pgr/tsv paradigm!
+
+## ccvpubs.pgr.addhead
+## ccvpubs.TSV: ccvpubs.pgr.addhead
+## ccvpubs.tsv.update
 
 ######################################################################
 
@@ -30,7 +40,7 @@ makestuff:
 
 -include makestuff/os.mk
 
-## -include makestuff/pipeR.mk
+-include makestuff/pgr.mk
 
 -include makestuff/git.mk
 -include makestuff/visual.mk
