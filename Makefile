@@ -17,8 +17,16 @@ Sources += $(tsv_pgr_files)
 ## Try out the pgr/tsv paradigm!
 
 ## ccvpubs.pgr.addhead
-## ccvpubs.TSV: ccvpubs.pgr.addhead
+## ccvpubs.TSV: ccvpubs.pgr
 ## ccvpubs.tsv.update
+
+## ccvpubs.2020.newyear.Rout: newyear.R ccvpubs.tsv
+ccvpubs.%.newyear.Rout: newyear.R ccvpubs.tsv
+	$(pipeR)
+
+## ccvpubs.2020.newyear.pgr: 
+%.newyear.pgr: %.newyear.Rout.tsv
+	$(tsvpgr_r)
 
 ######################################################################
 
@@ -41,6 +49,7 @@ makestuff:
 -include makestuff/os.mk
 
 -include makestuff/pgr.mk
+-include makestuff/pipeR.mk
 
 -include makestuff/git.mk
 -include makestuff/visual.mk
