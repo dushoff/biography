@@ -13,6 +13,7 @@ vim_session:
 ######################################################################
 
 Sources += $(tsv_pgr_files)
+Sources += $(wildcard *.R)
 
 ## Try out the pgr/tsv paradigm!
 
